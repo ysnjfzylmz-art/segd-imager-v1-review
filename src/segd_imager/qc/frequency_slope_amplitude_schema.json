@@ -1,0 +1,40 @@
+{
+  "algorithm_version": "frequency-slope-amplitude-selection-1",
+  "status": "experimental_diagnostic_only",
+  "input_stage": "full_resolution_raw_decoded_pre_main_filter_pre_gain",
+  "spectral_stage": "shared_validated_ordinal_FFT_rectangle_with_demean_Tukey_and_zero_padding",
+  "frequency": {
+    "modes": ["off", "lowpass", "highpass", "bandpass"],
+    "low_high_units": "Hz_full_pass_edges_not_3dB_cutoffs",
+    "taper_unit": "Hz_outside_passband_cosine_transition",
+    "constraints": "active Low-Taper>=0; active High+Taper<=Nyquist; bandpass Low<High",
+    "default": "off"
+  },
+  "slope": {
+    "unit": "ms_per_ordinal_trace",
+    "convention": "arrival_time_increases_with_trace_index_is_positive; numpy_forward_FFT_p=-1000*k/f",
+    "default_min": -0.25, "default_max": 0.25, "default_taper": 0.125,
+    "bounds": "-100<=min<=max<=100; 0<=taper<=100",
+    "response": "unity_inside_min_max; cosine_transitions_outside_each_edge",
+    "ambiguous_bins": "temporal_DC_and_temporal_spatial_Nyquist_rejected"
+  },
+  "amplitude": {
+    "modes": ["off", "range"],
+    "metric": "per_trace_centered_time_window_RMS_of_post_frequency_slope_waveform; no_local_mean_subtraction",
+    "references": ["decode_uncalibrated", "percent_of_fixed_post_frequency_slope_P98_excluding_wholly_zero_source_rows"],
+    "default_mode": "range", "default_reference": "percent", "default_min": 0, "default_max": 20,
+    "default_window_ms": 40, "default_taper_percent": 20,
+    "window_rounding": "ceil_to_native_samples_then_next_odd_minimum_3",
+    "range": "0<=min<max; max_and_above_get_zero_weight; min=0_disables_lower_rejection",
+    "taper": "0..50_percent_of_max_minus_min; cosine_transitions_inside_range; upper_max-width_to_max; optional_lower_min_to_min+width",
+    "off_behavior": "exact_Frequency_Slope_component_no_RMS_edge_mask"
+  },
+  "output": "Original_FrequencySlope_Selected_branches_with_explicit_common_pre_amplitude_display_reference",
+  "mask_behavior": "reject_input_NaN_Inf_masks; range_mode_RMS_unsupported_edges_and_wholly_zero_source_rows_remain_NaN; no_channel_compression",
+  "edge_policy": "Tukey_alpha_0.10_and_2N_next_fast_len_padding; full_native_RMS_gates_only_no_RMS_padding",
+  "arithmetic": "float64; RMS_direct_sliding_window_dot_products_in_blocks_no_rolling_sum_cancellation",
+  "limits": {"input_cells": 4194304, "traces": 1024, "FFT_estimated_work_bytes": 402653184, "RMS_sample_evaluations": 100000000, "RMS_row_block": 32},
+  "provenance": ["algorithm_version", "parameters", "record_uid", "input_sha256", "region", "source_trace_start", "source_sample_start", "trace_numbers", "dt_seconds", "t0_seconds", "fft_shape", "component_reference_p98_decode", "rms_min_decode", "rms_max_decode", "effective_rms_window_ms", "selection_counts", "warnings"],
+  "limitations": ["nonlinear_time_channel_gate_can_spread_frequency_slope_content", "no_unique_separation_of_overlapping_same_band_slope_events", "global_FFT_spatial_spreading", "ordinal_domain_not_physical_velocity_or_3D", "no_automatic_noise_label_or_source_edit_or_stack_change", "not_field_acceptance"],
+  "references": ["https://raw.githubusercontent.com/JohnWStockwellJr/SeisUnix/master/src/su/main/filters/sudipfilt.c", "https://numpy.org/doc/stable/reference/generated/numpy.lib.stride_tricks.sliding_window_view.html"]
+}

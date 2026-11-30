@@ -1,0 +1,27 @@
+{
+  "algorithm_version": "local-ordinal-semblance-1",
+  "status": "experimental_diagnostic_only",
+  "input_stage": "raw_decoded_pre_filter_pre_gain",
+  "output": "fixed_0_1_local_semblance_map_with_best_slope_RMS_and_unavailable_reason",
+  "formula": "S=sum_time(sum_channels(y_i))^2/(N*sum_time_channels(y_i^2)); y_i=linear-delay-aligned waveform minus its own local gate mean",
+  "parameters": {
+    "channel_aperture": {"unit": "ordinal_trace_count", "default": 9, "minimum": 3, "maximum": 65, "odd": true},
+    "time_window_ms": {"unit": "ms", "default": 40, "range": "(0,2000]", "rounding": "ceil_to_samples_then_next_odd_at_least_3"},
+    "slope_tolerance_ms_per_trace": {"unit": "ms/trace", "default": 0, "minimum": 0, "maximum": 10},
+    "minimum_rms_percent": {"unit": "percent_of_ROI_centered_valid_P98", "default": 0.000001, "range": "(0,10]"},
+    "time_step_ms": {"unit": "ms", "default": 10, "range": "(0,2000]", "rounding": "ceil_to_native_dt_multiple"}
+  },
+  "slope_grid": "zero only when tolerance=0; otherwise [0,-p/2,+p/2,-p,+p]; max S, first grid value wins ties",
+  "normalization": "energy_normalized_no_trace_balance_no_polarity_flip; global peak only for float64 stability",
+  "mask_policy": "NaN/Inf/masked samples and wholly zero ROI traces invalidate every aperture/gate touching them; no channel compression; all scanned slopes require complete support",
+  "edge_policy": "full fixed aperture and full time gate including fractional-delay taps; no padding extrapolation; incomplete cells unavailable",
+  "reason_codes": {"0": "valid", "1": "incomplete_edge_window", "2": "invalid_sample_or_wholly_zero_trace_support", "3": "below_RMS_floor_or_zero_energy"},
+  "arithmetic": "float64 direct centered gate sums in bounded row blocks; no rolling second-moment cancellation; minimum RMS also >=32*float64_eps*local_pre_demean_peak; input samples never decimated",
+  "limits": {"input_cells": 4194304, "traces": 1024, "estimated_gate_channel_slope_evaluations": 500000000, "target_block_gate_cells": 500000, "maximum_single_row_gate_cells": 1000000},
+  "provenance": ["algorithm_version", "record_uid", "input_sha256_with_validity", "region", "source_trace_start", "source_sample_start", "trace_numbers", "parameters", "effective_time_window_ms", "effective_time_step_ms", "scanned_slopes_ms_per_trace", "reason_counts", "rms_floor_decode"],
+  "limitations": ["not_noise_probability_or_SNR", "horizontal_reflections_also_coherent", "weak_signal_below_unrelated_noise_can_be_missed", "amplitude_differences_and_polarity_reversals_reduce_S", "linear_delay_interpolation_response", "multiple_slope_maximum_has_search_bias", "window_aperture_localization_blur", "ordinal_neighbors_not_physical_geometry", "no_period_search_no_automatic_exclusion"],
+  "references": [
+    {"url": "https://doi.org/10.1190/1.1440186", "access": "publisher_abstract_only"},
+    {"url": "https://sepwww.stanford.edu/data/media/public/docs/sep65/sep65/leo/paper_html/node2.html", "access": "explicit_formula_and_assumptions_inspected"}
+  ]
+}

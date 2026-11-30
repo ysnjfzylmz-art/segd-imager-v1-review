@@ -1,0 +1,24 @@
+{
+  "algorithm_version": "paired-shot-view-2",
+  "scope": "display_only",
+  "input": "One bounded immutable float64 Preview shared by both panels; explicit t0/dt. No second file decode, trace resorting or geometry invention.",
+  "parameters": {
+    "enabled": {"type": "boolean", "default": false},
+    "purpose": {"enum": ["raw_processed", "filter_only"], "default": "raw_processed"},
+    "single_trace_pitch": {"unit": "logical_pixels_per_loaded_trace_before_zoom", "enum": [8, 12, 18, null], "default": 12, "null_meaning": "fill_available_width", "layout_basis": "loaded_preview_page_not_zoom_window", "limits": "minimum panel width 320; constrained to available width"},
+    "amplitude_mode": {"enum": ["shared", "independent"], "default": "shared"},
+    "reference_owner": "native active-branch P98 in single view; left global P98 in shared mode; each panel's own reference in independent mode",
+    "gain": {"unit": "dimensionless", "minimum": 0.1, "maximum": 20},
+    "clip": {"unit": "effective_P98_multiple", "default": 1.5, "minimum": 0.1, "maximum": 10},
+    "panel_aspect": {"unit": "logical_plot_width_over_height", "enum": [0.5, 0.75, 1.0, null], "default": 0.5},
+    "panel_share": {"unit": "left_panel_percent", "minimum": 10, "maximum": 90, "default": 50}
+  },
+  "branches": {"raw_processed": "left uses original decoded samples with DC and spectral filters off, Gain Off at 1x and raw page P98; right shows the applied display recipe", "filter_only": "left shares the DC setting, Fixed Gain and Clip while bypassing the spectral filters; right shows the applied filter"},
+  "reference_contract": "Shared mode uses a positive measured left P98 or, for filter_only, a valid retained left reference. The rendering fallback 1 cannot establish a shared reference. In raw_processed, varying Gain or Legacy Per-Trace P98 switches to the labelled independent shape scale. A rejected Gain candidate preserves the prior scale. Display Amplitude and Clip apply equally to both views. Original panel reference evidence is retained separately from the effective comparison override.",
+  "synchronization": "Both directions: time and eligible ordinal trace windows, selected trace, native-sample cursor readout and pinned sample. Active panel ROI is mirrored in the raw panel. A new shot/page shares one exact Preview and original buffers.",
+  "edge_policy": "Cosine uses reflect-padding edge annotations. Field SOS applies independently to finite segments on each trace and marks unavailable parts. Raw remains accessible. Preview limits are not expanded.",
+  "mask": "Display-only. No automatic exclusion, mute, replacement, or extra interpolation across missing samples.",
+  "output": "Synchronized Qt panels and local JSON evidence; never processing/stack input.",
+  "provenance": "algorithm_version, enabled, purpose, amplitude_mode, reference_owner, shared_reference_active, gain/clip, requested aspect/share, actual panel widths, each branch native/effective scale and reference evidence, record UID, viewport, Nyquist list, truncation flags and explicit captions in JSON; purpose, scale mode and per-panel recipes in PNG",
+  "acceptance": ["shared Preview identity and raw hash preservation", "bidirectional viewport and selection", "same shared denominator/gain/clip", "explicit independent scales", "zero/NaN reference gate", "unsupported band preserves raw", "shot/page context", "layout and mode switch preserve time", "clip/override do not rerun DSP", "native visual trial"]
+}

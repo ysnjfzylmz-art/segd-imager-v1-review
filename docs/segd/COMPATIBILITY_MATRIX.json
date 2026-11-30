@@ -1,0 +1,471 @@
+{
+  "schema_version": 1,
+  "spec_version": "2.1",
+  "updated_on": "2026-11-19",
+  "receiver_geometry_preview": {
+    "reader_algorithm": "raw-preview-9",
+    "revisions": ["3.0", "3.1"],
+    "scope": "Trace-associated Position Blocks 0x50–0x52 with good validity/quality and an explicit projected/compound Easting/Northing metre CRS stanza in 0x55",
+    "position_type": "Planned, measured, processed and final remain distinct",
+    "field_trial": "FFID 307/504/614 have 680 declared Preplot receiver positions each",
+    "tests": ["tests.test_fk_geometry.GeometryTests", "tests.test_fk_geometry.GeometryUITests"],
+    "physical_calibration": false,
+    "full_geometry_or_vendor_acceptance": false
+  },
+  "scope": "land_2d_3d_pp",
+  "implementation_status": "experimental_readonly_revision_infrastructure",
+  "first_reader_profile": "experimental-2.1-8058-raw",
+  "sercel_land_automatic": {
+    "selection": "Per-record standard revision, codec and structural header evidence; no per-project settings or filename keys.",
+    "428XL": {
+      "1.0": {"codec": "8058", "layout": "unblocked GH1–3, seven trace extensions", "evidence": "synthetic"},
+      "2.1": {"codec": "8058", "layout": "declared GH/THE counts; raw or SD2.1 RECORD/FIXREC label", "evidence": "synthetic"},
+      "source": "428XL User’s Manual Vol. 2, pp. 11–16, 24–26; SEG-D Rev 2.1 §§4, 7–8"
+    },
+    "508XT": {
+      "3.0": {"codec": "8058", "vendor_profile": "Land 1.1.0", "evidence": "local structural trial FFID 307, 504, 614"},
+      "2.1": {"codec": "8058", "layout": "standard legacy demux export", "evidence": "synthetic"},
+      "source": "508XT Functional Manual; Sercel 528 Data Format Manual §9"
+    },
+    "528": {
+      "3.1": {"codec": "8058", "vendor_profile": "Land 2.1.0", "evidence": "synthetic"},
+      "observation": "Manual chapter 8 names Rev 3.1 while Table 8.2.2 prints GH2 minor 0. Report B0 and the declared GH2 revision separately. Keep the declared revision and validate its applicable structure.",
+      "source": "Sercel 528 Data Format Manual §§8–9"
+    },
+    "tests": ["tests.test_sercel_land.SercelLandTests", "tests.test_revision_ui.RevisionUITests.test_sercel_auto_loads_two_projects_per_system"],
+    "storage_label": "128-byte SD2.0/2.1/3.0/3.1 RECORD or size-matched FIXREC label preceding contiguous records. SEG-D 2.1 §4 and 3.0/3.1 §4.1.",
+    "scope": "Read-only uncalibrated waveform, receiver identifiers when declared and supported. 428XL proprietary sensor QC, physical tape/RODE and other firmware-specific layouts require separate evidence."
+  },
+  "status_policy": "experimental_synthetic_only and experimental_real_data_trial describe narrow raw profiles. A real-data trial is structural/raw preview evidence, not full scientific/vendor or revision-wide acceptance. Verification flags remain false.",
+  "profiles": [
+    {
+      "revision": "1.0",
+      "status": "experimental_real_data_trial",
+      "standard_reference": "R5",
+      "codec": [
+        "8058"
+      ],
+      "vendor": null,
+      "model": null,
+      "firmware": null,
+      "wrapper": "raw_contiguous_demultiplexed",
+      "fixture_hashes": [
+        "c5da7eed28f3caef9714b0c171dac25dd3b3aaa09e732908a05080c1b449a450"
+      ],
+      "tests": [
+        "tests.test_rev1.Rev1Tests.test_known_samples_zero_extensions_and_skew_once",
+        "tests.test_rev1.Rev1Tests.test_truncation_every_byte_and_extra_data_rejected",
+        "tests.test_ui.UITests.test_rev1_profile_change_retries_and_display_centering_is_readonly"
+      ],
+      "metadata_verified": false,
+      "samples_verified": false,
+      "vendor_verified": false,
+      "known_gaps": [
+        "remaining_field_catalog_and_visual_review",
+        "full_OBS_resolution",
+        "authorized_land_data",
+        "vendor_model_firmware",
+        "wrappers_and_other_codecs",
+        "physical_calibration",
+        "imported_edits",
+        "geometry_correlation_clock",
+        "large_field_data_performance",
+        "generic_Rev1_inclusive_end_and_other_variants",
+        "independent_recorder_clock_reference"
+      ],
+      "standard_review_status": "selected_sections_text_reviewed",
+      "standard_edition": "1994",
+      "standard_url": "https://seg.org/wp-content/uploads/2025/11/seg_d_rev1.pdf",
+      "standard_listed_codec_codes": [
+        "8015",
+        "8022",
+        "8024",
+        "8036",
+        "8038",
+        "8042",
+        "8044",
+        "8048",
+        "8058",
+        "0015",
+        "0022",
+        "0024",
+        "0036",
+        "0038",
+        "0042",
+        "0044",
+        "0048",
+        "0058"
+      ],
+      "profile_id": "aa-rev1-8058",
+      "fixture_ids": [
+        "SYN-10-AA"
+      ],
+      "synthetic_scope": "IEEE32 decode, basic structural/timing fields only; no recorder or physical scaling",
+      "explicit_selection_required": true,
+      "local_trial_evidence": "data/local/Aa_segd/trial_manifest.json",
+      "trial_archive_sha256": "31a9031071c9840bf1b15162c5a15f68d0371fb92165e2e20624f9ffcaecead0",
+      "trial_counts": {
+        "records": 939,
+        "traces": 45072,
+        "decoded_samples": 157752000,
+        "nonfinite_samples": 0
+      },
+      "trial_scope": "User-authorized Aa marine preview only; no redistribution, calibration, land stack or vendor acceptance"
+    },
+    {
+      "revision": "2.0",
+      "status": "experimental_synthetic_only",
+      "standard_reference": "R3",
+      "codec": [
+        "8058"
+      ],
+      "vendor": null,
+      "model": null,
+      "firmware": null,
+      "wrapper": "raw_contiguous_demultiplexed",
+      "fixture_hashes": [
+        "705e970b37b22cf7f84207f1a4e4c01b4309ffbdff474f8ad4437edff4e4f795"
+      ],
+      "tests": [
+        "tests.test_revision_infrastructure.RevisionInfrastructureTests.test_auto_mixed_revisions_variable_lengths_and_duplicate_ffid",
+        "tests.test_revision_fields.RevisionFieldBoundaryTests.test_legacy_gh2_expanded_counts_use_field_specific_two_byte_widths",
+        "tests.test_revision_ui.RevisionUITests"
+      ],
+      "metadata_verified": false,
+      "samples_verified": false,
+      "vendor_verified": false,
+      "known_gaps": [
+        "remaining_field_catalog_and_visual_review",
+        "full_OBS_resolution_outside_bounded_profile",
+        "authorized_land_data",
+        "vendor_model_firmware",
+        "wrappers_and_other_codecs",
+        "physical_calibration",
+        "imported_edits",
+        "geometry_correlation_clock",
+        "large_field_data_performance"
+      ],
+      "standard_review_status": "selected_text_and_scoped_diagrams_reviewed",
+      "standard_edition": "December 1996; manufacturer-list updates 2001/2004/2006",
+      "standard_url": "https://seg.org/wp-content/uploads/2025/11/seg_d_rev2.pdf",
+      "standard_listed_codec_codes": [
+        "8015",
+        "8022",
+        "8024",
+        "8036",
+        "8038",
+        "8042",
+        "8044",
+        "8048",
+        "8058"
+      ],
+      "profile_id": "experimental-2.0-8058-raw",
+      "fixture_ids": [
+        "SYN-20-MULTI"
+      ],
+      "synthetic_scope": "IEEE32 decode and bounded structural fields; selected R3 diagrams/parameters reviewed; no recorder/calibration/field acceptance",
+      "runtime_registry": "src/segd_imager/io/segd/registry.py",
+      "profile_selection_policy": "auto_from_exact_header_or_explicit_constraint; manual selection never overrides header"
+    },
+    {
+      "revision": "2.1",
+      "status": "experimental_synthetic_only",
+      "standard_reference": "R2",
+      "codec": [
+        "8058"
+      ],
+      "vendor": null,
+      "model": null,
+      "firmware": null,
+      "wrapper": "raw_contiguous_demultiplexed",
+      "fixture_hashes": [
+        "8a24b3e48a6d2edd6f1c78b16ed27e89a4025e777bf063c492f5ebfdb60b845c"
+      ],
+      "tests": [
+        "tests.test_reader.ReaderTests.test_literal_samples_all_profiles",
+        "tests.test_reader.ReaderTests.test_manifest_fixtures",
+        "tests.test_ui.UITests.test_async_open_order_navigation_filter_gain_and_readonly"
+      ],
+      "metadata_verified": false,
+      "samples_verified": false,
+      "vendor_verified": false,
+      "known_gaps": [
+        "remaining_field_catalog_and_visual_review",
+        "full_OBS_resolution",
+        "authorized_land_data",
+        "vendor_model_firmware",
+        "wrappers_and_other_codecs",
+        "physical_calibration",
+        "imported_edits",
+        "geometry_correlation_clock",
+        "large_field_data_performance"
+      ],
+      "standard_review_status": "selected_text_and_scoped_diagrams_reviewed",
+      "standard_edition": "January 2006",
+      "standard_url": "https://seg.org/wp-content/uploads/2025/11/seg_d_rev2.1.pdf",
+      "standard_listed_codec_codes": [
+        "8015",
+        "8022",
+        "8024",
+        "8036",
+        "8038",
+        "8042",
+        "8044",
+        "8048",
+        "8058"
+      ],
+      "profile_id": "experimental-2.1-8058-raw",
+      "fixture_ids": [
+        "SYN-21-MULTI"
+      ],
+      "synthetic_scope": "IEEE32 decode, basic structural/timing fields only; no recorder or physical scaling",
+      "runtime_registry": "src/segd_imager/io/segd/registry.py",
+      "profile_selection_policy": "auto_from_exact_header_or_explicit_constraint; manual selection never overrides header"
+    },
+    {
+      "revision": "3.0",
+      "status": "experimental_real_data_trial",
+      "standard_reference": "R6",
+      "codec": [
+        "8015",
+        "8022",
+        "8024",
+        "8036",
+        "8038",
+        "8042",
+        "8044",
+        "8048",
+        "8058",
+        "8080"
+      ],
+      "vendor": null,
+      "model": null,
+      "firmware": null,
+      "wrapper": "raw_contiguous_demultiplexed",
+      "fixture_hashes": [
+        "41c889190ce3da523d9ebdd84d996eb9680d048d88d73ea192e0b29eeff9c8dc",
+        "23ace89d1a487b6c5d29d84f75e5c150bc9dc89deb7a088833179efbb2d5b8c2",
+        "2a84282171ed64ba7db5a52d954ce0fd1602d5706ee53440c521da51e192ae4e",
+        "f422fc257b6002ef0de30834469d0f95c5a4852468d4eee41cea970f61b14815"
+      ],
+      "tests": [
+        "tests.test_reader.ReaderTests.test_literal_samples_all_profiles",
+        "tests.test_reader.ReaderTests.test_manifest_fixtures",
+        "tests.test_rev3_extensions.Rev3ExtensionTests",
+        "tests.test_ui.UITests.test_async_open_order_navigation_filter_gain_and_readonly",
+        "tests.test_revision_infrastructure.RevisionInfrastructureTests.test_standard_rev3_codecs_keep_exact_word_values_and_record_boundaries",
+        "tests.test_sensor_qc.SensorQCTests.test_standard_result_and_exact_header_bytes"
+      ],
+      "metadata_verified": false,
+      "samples_verified": false,
+      "vendor_verified": false,
+      "known_gaps": [
+        "remaining_field_catalog_and_visual_review",
+        "full_OBS_resolution",
+        "authorized_land_data",
+        "vendor_model_firmware",
+        "physical_calibration",
+        "imported_edits",
+        "geometry_correlation_clock",
+        "large_field_data_performance",
+        "optional_metadata_payload_interpretation",
+        "extended_recording_mode",
+        "nonzero_sample_skew",
+        "unknown_size_trailer",
+        "tape_RODE_vendor_wrappers"
+      ],
+      "standard_review_status": "selected_sections_text_reviewed",
+      "standard_edition": "September 2014",
+      "standard_url": "https://seg.org/wp-content/uploads/2025/11/seg_d_rev3_0-sep2014.pdf",
+      "standard_listed_codec_codes": [
+        "8015",
+        "8022",
+        "8024",
+        "8036",
+        "8038",
+        "8042",
+        "8044",
+        "8048",
+        "8058",
+        "8080"
+      ],
+      "profile_id": "experimental-3.0-8058-raw",
+      "fixture_ids": [
+        "SYN-30-BE",
+        "SYN-30-OPTIONAL",
+        "SYN-30-CODECS",
+        "SYN-30-SENSOR-QC"
+      ],
+      "synthetic_scope": "Standard demultiplexed sample words, optional GH/THE blocks, receiver identifiers and trace timestamp or channel-set time in normal recording mode.",
+      "trial_sha256": "c6ca680243ce5e49701af8510019bb78eb33165a711752f32701768f24ea8d1f",
+      "trial_counts": {
+        "records": 1,
+        "traces": 64,
+        "decoded_samples": 3840000,
+        "traces_with_unverified_timing": 6
+      },
+      "trial_scope": "Initial local read-only structural and raw waveform validation. No physical calibration, field QC or vendor acceptance.",
+      "wide_mixed_channel_trial": {
+        "standard_sections": [
+          "5.1–5.3",
+          "8.1–8.3",
+          "8.15–8.20"
+        ],
+        "test": "tests.test_rev3_extensions.Rev3ExtensionTests.test_wide_mixed_channel_sets_page_all_seismic_traces",
+        "record_bytes": 8474812,
+        "record_header_bytes": 2880,
+        "general_header_blocks": 80,
+        "trace_header_extensions_per_trace": 12,
+        "channel_sets": {
+          "0x70": 3,
+          "0x10": 680
+        },
+        "samples_per_trace": 3000,
+        "sample_interval_us": 2000,
+        "seismic_page_sizes": [
+          96,
+          96,
+          96,
+          96,
+          96,
+          96,
+          96,
+          8
+        ],
+        "full_overview": {
+          "ffid": 307,
+          "trace_columns": 680,
+          "receiver_line": 317,
+          "first_receiver_station": 1886,
+          "last_receiver_station": 2567,
+          "absent_station_identifiers_within_span": [
+            2226,
+            2227
+          ],
+          "station_source": "Rev 3.0 trace header extension 1, sections 7.17 and 8.18",
+          "last_sample_seconds": 5.998
+        },
+        "seismic_samples_compared_with_independent_ieee32_decode_per_record": 2040000,
+        "records": [
+          {
+            "ffid": 307,
+            "zero_seismic_traces": 150,
+            "sha256": "3bacbd2006d56dde35af38700aac6bf32f011b938008c1bd757f00e2b84b1a6b"
+          },
+          {
+            "ffid": 504,
+            "zero_seismic_traces": 6,
+            "sha256": "9856f0c76dc3ae07400fb812c631c786777bb170720756bc7dfd461f2c0bd9b8"
+          },
+          {
+            "ffid": 614,
+            "zero_seismic_traces": 9,
+            "sha256": "9f7f85edc4ae70e5e5a5d73c26c0326a5bf8ed5e289297bc46ac169aeb18e508"
+          }
+        ]
+      },
+      "runtime_registry": "src/segd_imager/io/segd/registry.py",
+      "profile_selection_policy": "automatic from GH2 revision and GH1 codec; explicit expert pin is a constraint",
+      "trace_sensor_qc": {
+        "standard_sensor_info": "SEG-D 8.19 0x41 result, test time and serial",
+        "sercel_measurements": "exact 0x61 description/class/unit tuples only",
+        "field_evidence": "FFID 307 local 3.0 field example; 518 passed, 162 failed device result codes"
+      }
+    },
+    {
+      "revision": "3.1",
+      "status": "experimental_synthetic_only",
+      "standard_reference": "R1",
+      "codec": [
+        "8015",
+        "8022",
+        "8024",
+        "8036",
+        "8038",
+        "8042",
+        "8044",
+        "8048",
+        "8058",
+        "8080",
+        "9036",
+        "9038",
+        "9058",
+        "9080"
+      ],
+      "vendor": null,
+      "model": null,
+      "firmware": null,
+      "wrapper": "raw_contiguous_demultiplexed",
+      "fixture_hashes": [
+        "09c54f9189306a078044df47d1939778629d3bd99f23984917d625686b9a5559",
+        "10952c78c8f4de339dcd79c93c73a97cb2434fefaaa1eeb6115468deb9f93d4f",
+        "796dc21e06cb81d7a26b8f2c3e100f5b4d7c544fbd0c16ac4d4b38c4a159354f",
+        "c3f44630ba5ec5ae6ad4e1c0f43046c291bf3f5a2a5e0e175b712627b1a9e323",
+        "f12a2e56525c8ae01cb4dbc32cc90a87300e315378a0b9c31c9f9f741ea389ce"
+      ],
+      "tests": [
+        "tests.test_reader.ReaderTests.test_literal_samples_all_profiles",
+        "tests.test_reader.ReaderTests.test_manifest_fixtures",
+        "tests.test_ui.UITests.test_async_open_order_navigation_filter_gain_and_readonly",
+        "tests.test_revision_infrastructure.RevisionInfrastructureTests.test_standard_rev3_codecs_keep_exact_word_values_and_record_boundaries",
+        "tests.test_rev3_extensions.Rev3ExtensionTests.test_revision_31_timestamp_and_optional_headers_are_automatic",
+        "tests.test_ui.UITests.test_wide_rev31_record_loads_all_2400_traces_and_full_view",
+        "tests.test_sensor_qc.SensorQCTests.test_standard_result_and_exact_header_bytes"
+      ],
+      "metadata_verified": false,
+      "samples_verified": false,
+      "vendor_verified": false,
+      "known_gaps": [
+        "remaining_field_catalog_and_visual_review",
+        "full_OBS_resolution",
+        "authorized_land_data",
+        "vendor_model_firmware",
+        "physical_calibration",
+        "imported_edits",
+        "geometry_correlation_clock",
+        "large_field_data_performance",
+        "tape_RODE_vendor_wrappers",
+        "extended_recording_mode",
+        "nonzero_sample_skew",
+        "unknown_size_trailer",
+        "optional_metadata_payload_interpretation"
+      ],
+      "standard_review_status": "selected_sections_text_reviewed",
+      "standard_edition": "October 2015",
+      "standard_url": "https://seg.org/wp-content/uploads/2025/11/seg_d_rev3_1-oct2015.pdf",
+      "standard_listed_codec_codes": [
+        "8015",
+        "8022",
+        "8024",
+        "8036",
+        "8038",
+        "8042",
+        "8044",
+        "8048",
+        "8058",
+        "8080",
+        "9036",
+        "9038",
+        "9058",
+        "9080"
+      ],
+      "profile_id": "experimental-3.1-ieee32-raw",
+      "fixture_ids": [
+        "SYN-31-BE",
+        "SYN-31-LE",
+        "SYN-31-CODECS",
+        "SYN-31-OPTIONAL",
+        "SYN-31-SENSOR-QC"
+      ],
+      "synthetic_scope": "Standard demultiplexed sample words, optional GH/THE blocks, receiver identifiers and trace timestamp or channel-set time in normal recording mode.",
+      "runtime_registry": "src/segd_imager/io/segd/registry.py",
+      "profile_selection_policy": "automatic from GH2 revision and GH1 codec; explicit expert pin is a constraint",
+      "trace_sensor_qc": {
+        "standard_sensor_info": "SEG-D 8.19 0x41 result, test time and serial",
+        "sercel_measurements": "exact 0x61 description/class/unit tuples only",
+        "field_evidence": "synthetic byte evidence"
+      }
+    }
+  ],
+  "runtime_profile_catalog": "src/segd_imager/io/segd/profiles.json"
+}

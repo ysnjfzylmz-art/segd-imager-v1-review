@@ -1,0 +1,40 @@
+{
+  "algorithm_version": "stack-preparation-1",
+  "scope": "Metadata-only preparation for a future land PP stack pilot; not a seismic section or job execution.",
+  "parameters": {
+    "records": "Explicit resolved full indexed Record selection, identified by source_event_uid (Record.uid), never FFID/station/filename alone.",
+    "geometry": "Optional validated GeometryTable from explicit CSV with a declared metric projected or local frame; no coordinate guessing.",
+    "current_records": "Optional current index membership check for stale selected UIDs."
+  },
+  "input_conditions": {
+    "max_selected_records": 1000,
+    "max_selected_traces": 100000,
+    "max_diagnostic_examples": 20,
+    "duplicate_policy": "Identical UIDs deduplicated, conflicting snapshots block selection; duplicate FFIDs are independent events.",
+    "source_integrity": "Per-call cached filesystem stat size/mtime_ns compared with reader fingerprint and record byte bounds; not a cryptographic content verification.",
+    "sample_access": "No payload read, preview, display decimation, calibration, filtering, FFT, correlation, NMO or stack."
+  },
+  "readiness": {
+    "states": ["ready", "blocked", "unknown", "not_applicable"],
+    "dimensions": ["selection", "source_integrity", "geometry", "timing", "amplitude", "correlation", "component", "statics", "velocity", "masks", "acquisition_domain", "engine"],
+    "blocking": "blocked and unknown prerequisites both prevent processing; unknown is not a measured failure.",
+    "geometry_ready": "All selected full indexed traces join without conflicts; frame and coordinates remain user-declared and field_verified is false.",
+    "timing": "A known start time, finite t0 and finite positive dt/nsamples establish structural grid validity only, not acquisition trigger/time anchor or inter-record alignment.",
+    "amplitude": "Physical calibration is not universally required for a diagnostic stack. Recorder scale/gain compatibility is independently unknown; units are never silently equated.",
+    "component": "Header channel_type is not verified sensor orientation or PP wave mode.",
+    "correlation": "Correlated and uncorrelated cannot mix; uncorrelated inputs require a separate verified correlation node. Unknown remains unknown.",
+    "statics": "Model, datum, replacement velocity, sign and application history need independent evidence; no implicit applied correction.",
+    "acquisition_domain": "Marine navigation tokens block acceptance to the land PP chain; no marine engine or context auto-switch.",
+    "engine": "Known unavailable; can_generate_stack=false and aggregate_status=blocked in every report."
+  },
+  "mask_behavior": "Imported recorder edits/trailers and versioned user event/trace/sample exclusions remain separate unresolved checks. Warning is not exclusion. No flags or samples are changed.",
+  "edge_policy": "Empty selection yields a controlled report. Oversized selection is explicitly truncated and blocked. Full indexed traces, not a loaded page, define geometry and counts.",
+  "output_conditions": "JSON-safe report with deterministic sorted UID snapshot, selection SHA-256, per-dimension states and reasons, bounded diagnostics and optional geometry join. No numerical seismic product.",
+  "provenance": "Identity/path/record bounds/FFID/fingerprint/full trace descriptor SHA-256; reader algorithm versions; geometry version/frame/source hash in join report. Snapshot is a local report, not a durable job or verified source event model.",
+  "sources": [
+    {"path": "docs/segd/13_API_SCHEMAS_AND_NUMERICAL_CONTRACTS.md", "section": "Readiness ve ürün sözleşmesinin netleştirilmesi; mask composition; source fingerprint mismatch", "role": "Canonical independent readiness contract"},
+    {"path": "docs/segd/08_REPEAT_AND_BRUTE_STACK.md", "role": "Future brute-stack prerequisites; no numerical method implemented here"},
+    {"path": "AGENTS.md", "role": "Raw immutability, land PP scope, unknown context and mask distinction"}
+  ],
+  "acceptance_tests": ["empty and bounded selection", "stable UID hash/deduplication and repeated FFID identity", "missing/changed source and stale index UID", "one stat per source and no sample reads/source writes", "unknown readiness remains unknown", "structural timing is not verified trigger", "correlated/uncorrelated conflict", "marine indication blocks land acceptance", "complete user geometry cannot unlock engine or field verification", "full indexed trace count rather than display preview", "strict JSON without NaN"]
+}

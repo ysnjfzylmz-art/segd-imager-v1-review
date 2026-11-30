@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "segd-imager"
+version = "1.0.0"
+description = "SEG-D Imager v1: read-only desktop field QC viewer"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+dependencies = ["PySide6-Essentials==6.12.0", "numpy==2.5.4", "scipy==1.18.1"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Private :: Do Not Upload",
+    "Programming Language :: Python :: 3.13",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"segd_imager.io.segd" = ["profiles.json"]
+"segd_imager.geometry" = ["geometry_schema.json"]
+"segd_imager.export" = ["image_snapshot_schema.json"]
+"segd_imager.qc" = ["linear_noise_schema.json", "local_semblance_schema.json", "frequency_slope_amplitude_schema.json", "sensor_qc_schema.json", "fk_filter_schema.json"]
+"segd_imager.stack" = ["preparation_schema.json"]
+"segd_imager.render" = ["display_schema.json", "field_filter_schema.json", "qc_render_schema.json", "paired_view_schema.json", "region_spectrum_schema.json", "gain_schema.json"]
+"segd_imager" = ["resources/*.segd", "resources/*.json"]
+
+[project.gui-scripts]
+segd-imager = "segd_imager.ui.app:main"
+
+[tool.segd-imager]
+milestone = "V1-windows-portable"
+implementation-status = "qc_viewer_v1_experimental_reader_profiles"
+specification-version = "2.1"
+dependency-lock-status = "requirements.lock.txt"

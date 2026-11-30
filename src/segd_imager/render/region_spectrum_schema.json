@@ -1,0 +1,32 @@
+{
+  "algorithm_version": "roi-spectrum-4",
+  "scope": "inspection_only; not a stack, calibration, absolute amplitude or AVO product",
+  "parameters": {
+    "time_start": {"type": "finite_number", "unit": "seconds", "boundary": "inclusive sample centers"},
+    "time_end": {"type": "finite_number", "unit": "seconds", "boundary": "exclusive by default; inclusive with include_time_end", "condition": "time_start < time_end"},
+    "include_time_end": {"type": "boolean", "default": false, "scope": "Visible-area command includes a sample center on the displayed end boundary."},
+    "right_time_shift_s": {"type": "finite_number", "unit": "seconds", "default": 0, "bounds": "time_start and time_end are the left edge gate; add (j + 0.5 - trace_start) / (trace_stop - trace_start) * right_time_shift_s at trace j"},
+    "trace_start": {"type": "integer", "unit": "page-local zero-based trace position", "minimum": 0},
+    "trace_stop": {"type": "integer", "unit": "page-local zero-based exclusive trace position", "condition": "trace_start < trace_stop <= loaded count"}
+  },
+  "input": {
+    "samples": "Loaded full-resolution real decoded arrays, never display-decimated pixels. Input buffers are immutable by contract and never modified.",
+    "compatibility": "One (scan_type, channel_set, channel_type) group, positive finite dt equal within relative 1e-12, equal FFT length N. Rectangle: aligned first selected timestamp within dt*1e-8. Tilt: first sample times can differ with the requested gate. A mixed ROI requires explicit group selection; other groups are reported as skipped.",
+    "budgets": {"max_loaded_traces": 16384, "max_loaded_samples_per_trace": 65536, "max_source_bytes": 134217728, "min_selected_samples_per_trace": 16},
+    "shown": "Optional pre-gain, pre-clip, pre-P98 full-resolution display transform with identical t0/dt/length and raw contributor set. Caller supplies per-sample EDGE and UNFILTERED flags or the legacy cosine taper recipe, and reports transform errors."
+  },
+  "method": {
+    "detrend": "Subtract each selected trace ROI arithmetic mean before windowing.",
+    "window": "Symmetric Hann np.hanning(N), no zero padding or resampling.",
+    "equation": "Pj[k] = dt * abs(rfft((xj-mean(xj))*w))[k]^2 / sum(w^2); double positive frequencies except an even-N Nyquist; mean(Pj) across valid traces in linear power.",
+    "relative_db": "10 log10(mean_PSD / max(raw_mean_PSD)), common raw reference for both branches; minimum -120 dB only for rendering; no upper clamp.",
+    "zero_energy": "Return zero PSD and raw_db/shown_db=None with absent relative reference and explicit status; no invented positive reference.",
+    "resolution": "Report df=1/(N*dt), Nyquist=1/(2*dt), highest FFT bin, and Hann ENBW. df is bin spacing, not a promise to resolve neighboring events."
+  },
+  "mask_behavior": "Skip traces with unknown start time or with masked or nonfinite samples in the selected ROI. Report the trace and reason, plus invalid or masked sample counts where an ROI slice is defined. No gap bridging or zero filling. If all contributors fail, controlled ValueError. No exclusion status is invented and ROI selection never excludes data.",
+  "edge_policy": "Intersect requested time with loaded sample centers using the selected end-boundary policy. Report requested ROI and exact per-trace sample slices, actual first/last/exclusive-end time, truncation and clipping. Rectangle rejects unequal lengths or timestamps. Tilt skips incomplete or short gates and trims eligible slices at the end to the shortest count. Retain requested gate time and trimmed count per trace. Compare on the longest contiguous time-offset run valid for both branches across the same traces, earliest on ties. Exclude flagged edge or unfiltered samples. If the common run is shorter than 16 samples or the comparison fails, retain the full raw PSD and disclose the missing filtered result.",
+  "output": "Readonly float64 frequencies/PSD/dB arrays; JSON-safe metadata. PSD stays in decoded sample units squared/Hz; no physical calibration applied.",
+  "provenance": "record_uid, original zero-based record_trace_index, absolute source_header_offset and source_data_offset, scan_type/channel_set/channel_type, receiver identifiers, original source sample bounds, and page-local positions. Original identity is assigned before seismic/line filtering. Unknown source indices remain null. Caller supplies filter settings in enclosing display provenance.",
+  "sources": [{"url": "https://docs.scipy.org/doc/scipy/tutorial/signal.html#spectral-analysis", "section": "Spectral Analysis: windowed DFT Eq. 7 and windowed frequency-discrete PSD", "review": "Source text inspected 2026-10-22; implemented T|Xw/cden|^2 with cden^2=sum(w^2), one-sided power conservation; The PSD kernel uses NumPy."}],
+  "tests": ["bin-centered sinusoid and Parseval for even/odd N", "opposite-phase power averaging", "time boundary/t0 and truncation provenance", "gap/mask skip and no-contributor error", "invalid/short/mixed metadata/budgets", "readonly buffers and shared raw reference", "inclusive visible endpoint", "common validity across filter edges", "single-trace coherent peak amplitude", "raw retained on shown branch errors", "all-zero raw no artificial reference", "tilted trace-center sample selection, common N PSD, incomplete traces and signed drag"]
+}

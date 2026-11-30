@@ -1,0 +1,31 @@
+{
+  "fixtures": [
+    {
+      "fixture_id": "SYN-31-BE",
+      "kind": "synthetic_bytes",
+      "local_source": "demo.segd",
+      "sha256": "09c54f9189306a078044df47d1939778629d3bd99f23984917d625686b9a5559",
+      "rights": "Locally generated analytic synthetic; no field data.",
+      "profile_id": "experimental-3.1-ieee32-raw",
+      "source_sections": [
+        "R1 7.1-7.3,7.15-7.17 / 8.1-8.3,8.16-8.18"
+      ],
+      "expected": {
+        "records": 3,
+        "ffids": [
+          1001,
+          1002,
+          1003
+        ],
+        "traces_per_record": 36,
+        "samples_per_trace": 1200,
+        "dt_seconds": 0.002
+      },
+      "expected_origin": "Literal independent builder tests/fixture_factory.py; analytic waveform, not recorder evidence.",
+      "test_ids": [
+        "test_manifest_fixtures",
+        "test_literal_samples_all_profiles"
+      ]
+    }
+  ]
+}

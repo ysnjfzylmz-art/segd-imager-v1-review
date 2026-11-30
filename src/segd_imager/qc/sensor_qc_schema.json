@@ -1,0 +1,54 @@
+{
+  "algorithm_version": "sensor-threshold-qc-2",
+  "scope": "Documented Sercel header measurements or explicitly mapped CSV measurements for one indexed SEG-D record. The recorder's Sensor Info status is independent of threshold classification.",
+  "row_identity": "record_uid and one-based trace_index in full record order, including auxiliary traces",
+  "identity_crosscheck": "When present, the template's scan, set, trace number, line and station values must equal the indexed header values.",
+  "metrics": {
+    "tilt_deg": {"label": "Tilt dijital", "unit": "°", "min_value": -180, "max_value": 180},
+    "tilt_pct": {"label": "Tilt analog", "unit": "%", "min_value": -100, "max_value": 100},
+    "resistance_ohm": {"label": "Resistance", "unit": "Ω"},
+    "leakage_mohm": {"label": "Leakage (izolasyon direnci)", "unit": "MΩ"},
+    "leakage_ua": {"label": "Leakage (kaçak akım)", "unit": "µA"},
+    "noise_rms": {"label": "Noise RMS", "unit": "CSV birimi"}
+  },
+  "noise_units": ["uV_rms", "mV_rms", "V_rms", "nm/s_rms", "m/s_rms", "ug_rms", "m/s^2_rms", "Pa_rms"],
+  "wired_metrics": ["noise_rms", "leakage_mohm", "tilt_pct", "resistance_ohm"],
+  "dead_channel_policy": {
+    "no_samples": "Seismic trace with zero declared samples.",
+    "zero_filled": "All samples are exactly zero in a complete raw decoded seismic trace.",
+    "four_metrics": "All four wired measurements are finite and each is zero or outside an enabled inclusive bound. Missing measurements do not satisfy the rule.",
+    "denominator": "Non-dead seismic traces remain in the sensor QC denominator, including traces with missing measurements. The source and sample data are unchanged."
+  },
+  "optional_hover_fields": ["leakage_mv", "noise_db", "noise_db_reference"],
+  "hover_units": {"leakage_mv": "mV", "noise_db": "dB"},
+  "hover_policy": "Optional CSV values are shown as reported. dB requires an explicit reference. No conversion from resistance, current, RMS or waveform amplitude.",
+  "max_csv_bytes": 33554432,
+  "classification": "Inclusive bounds. Any violated bound is fail. Otherwise every enabled metric must be present for pass. Missing or blank is unknown. With no active rule the result is unconfigured.",
+  "joint_measurements": {
+    "algorithm_version": "joint-sensor-qc-2",
+    "scope": "Wired geophone seismic channels after dead-channel and no-trace exclusion.",
+    "combinations": {
+      "tilt_resistance": ["tilt_pct", "resistance_ohm"],
+      "tilt_leakage": ["tilt_pct", "leakage_mohm"],
+      "leakage_resistance": ["leakage_mohm", "resistance_ohm"],
+      "tilt_leakage_resistance": ["tilt_pct", "leakage_mohm", "resistance_ohm"]
+    },
+    "activation": "At least one bound on each component; one-sided bounds allowed.",
+    "classification": "One eligible channel at a time. All components within inclusive bounds pass; any known violation fails; otherwise a missing or nonfinite component is unknown.",
+    "common_failure": "Count a common failure only when all components violate their own bounds in the same receiver trace and shot. A triple fault also belongs to each relevant pair. Missing or nonfinite values cannot confirm a common failure.",
+    "percentages": "Confirmed pass and common failure percentages each use the eligible-channel denominator; unresolved channels stay in that denominator. Daily pooled bounds use the verified channel denominator; daily equal-weight bounds count each indexed shot once."
+  },
+  "receiver_location_map": {
+    "algorithm_version": "qc-receiver-location-map-3",
+    "scope": "Verified non-dead seismic trace observations included in the selected shot or daily QC inventory.",
+    "coordinate_source": "Validated SEG-D receiver position blocks and their projected metre coordinate frames.",
+    "position_types": "Planned, measured, processed and final remain separate.",
+    "aggregation": "Deduplicate exact Easting/Northing pairs within one CRS signature and position type. Retain raw observation counts and missing-location coverage.",
+    "display": "Point symbols on equal-scale Easting and Northing axes. No interpolation.",
+    "status_layers": "Individual measurements and compatible wired combinations follow inclusive Sensor QC limits. Missing or nonfinite measurements are unknown. For repeated observations at a coordinate, known faults and partial violations are retained. Pass requires all observations to pass. Unconfigured criteria are reported separately.",
+    "common_fault_policy": "Classify each receiver trace and shot before deduplicating locations. A combination is a common failure if all components fail, partial if at least one passes and one fails, and otherwise unknown if any measurement is missing. For repeated observations at one location the precedence is common failure, partial, unknown, pass.",
+    "colour_policy": "Fault views draw only confirmed failures over the full receiver extent. The all-sensor view uses colour sectors for the individual fault families observed at a position and counts each family once per position. A family without a configured bound is shown as unconfigured in the legend."
+  },
+  "mask_policy": "Display filtering only. No trace masks, edits, gain or sample transformations.",
+  "provenance": "Sercel 0x61 block offset, SEG-D time and declared limits or input CSV SHA-256, record UID, report reference, optional UTC time and explicit units. CSV replaces header measurements for threshold classification."
+}

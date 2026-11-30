@@ -1,0 +1,17 @@
+{
+  "algorithm_version": "annotated-view-png-1",
+  "format": "PNG_only_lossless_display_snapshot_not_numeric_seismic_export",
+  "capture": "active_canvas_or_main_comparison_widget_at_current_zoom_frozen_before_save_dialog",
+  "footer": "automatically_collected_applied_state_wrapped_bottom_right_in_new_band_outside_plot_no_occlusion",
+  "provenance_key": "segd_imager.provenance",
+  "metadata": ["schema_version", "export_algorithm", "application_version", "captured_at_utc", "captured_at_local", "source", "source_files_sha256_size_mtime", "view_kind", "display_branch_if_diagnostic", "applied_to_display", "analysis_context_not_necessarily_applied", "display_or_panels", "footer", "image_pixel_geometry"],
+  "state_rule": "read_applied_waveform_state_and_immutable_result_metadata_never_unapplied_control_drafts",
+  "display_amplitude": "per-panel display_amplitude_factor records the final chart multiplier separately from the selected Gain and fixed_factor",
+  "branch_rule": "Original_records_no_diagnostic_processing; component_excludes_amplitude_gate; Selected_includes_actual_gate; semblance_map_has_no_display_gain",
+  "time_rule": "UTC_capture_audit_plus_Europe_Istanbul_view_time_if_available_via_Qt_timezone; not_acquisition_time",
+  "source_rule": "full_SHA256_streamed_in_worker; size_mtime_must_match_loaded_version_before_and_after_hash_and_before_commit",
+  "safety": "separate_png_path; protect_all_loaded_source_paths; atomic_QSaveFile_no_direct_write_fallback; cancel_or_failure_keeps_prior_output",
+  "limits": {"output_pixels": 32000000, "metadata_bytes": 2097152, "footer_characters": 100000, "export_workers": 1, "source_hash_chunk_bytes": 1048576},
+  "data_policy": "PNG_pixels_and_recipe_metadata_only_no_sample_arrays_no_network_no_source_mutation",
+  "references": ["https://doc.qt.io/qtforpython-6/PySide6/QtCore/QSaveFile.html", "https://doc.qt.io/qtforpython-6/PySide6/QtGui/QImage.html", "https://doc.qt.io/qtforpython-6/PySide6/QtGui/QTextDocument.html"]
+}

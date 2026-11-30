@@ -1,0 +1,15 @@
+{
+  "algorithm_version": "display-cosine-band-1",
+  "scope": "display_only_no_numeric_export_or_stack_input",
+  "parameters": {"corners_hz": {"type": "array", "length": 4, "exclusive_order": "0<f1<f2<f3<f4<Nyquist"}, "max_padding_samples": 2048, "minimum_segment_samples": "max(32,2*pad+3)"},
+  "input": "1D decoded float64, dt seconds, immutable source; physical unit may remain unknown",
+  "output": "same shape, t0 and dt; new readonly float64 display values; physical calibration unchanged",
+  "mask": "process contiguous finite segments independently; no bridging gaps or zero-filled invalid samples; too-short segments return NaN with explicit count",
+  "edge_policy": "reflect pad ceil(1/(min(f2-f1,f4-f3)*dt)) each side; same-width edge region is a visual caution, not a proven finite impulse support; no silent fallback",
+  "phase": "nonnegative real cosine transfer; zero phase in ideal/interior; acausal finite-record display; no resampling",
+  "normalization": "optional per-trace P98, display-only, floor=max(global_P98*1e-6,tiny); not AGC and not amplitude-comparable across traces",
+  "density": "signed-density-extrema-4: paired physical-row minimum/maximum in first-occurrence time order at overview; both rows blank for a bin with missing samples; final sample center included; odd trailing row repeats last row; finite-neighbor interpolation at high zoom; palette interpolation confined to receiver line; display-only",
+  "provenance": "selected record UID/fingerprint plus band corners, centering, gain, scale mode, edge/skipped status in local report",
+  "sources": ["https://numpy.org/doc/stable/reference/generated/numpy.fft.rfft.html", "https://numpy.org/doc/stable/reference/generated/numpy.fft.irfft.html"],
+  "tests": ["two-tone amplitude and phase", "impulse symmetry/sign/time", "constant/DC", "short record and gap", "invalid Nyquist/padding", "raw hash and buffer immutability", "density bipolar extrema, temporal order, endpoints and missing coverage"]
+}

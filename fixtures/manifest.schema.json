@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SEG-D fixture inventory",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "first_reader_profile", "fixtures"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "first_reader_profile": {"type": ["string", "null"]},
+    "fixtures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["fixture_id", "kind", "local_source", "sha256", "rights", "profile_id", "source_sections", "expected", "expected_origin", "test_ids"],
+        "properties": {
+          "fixture_id": {"type": "string", "minLength": 1},
+          "kind": {"enum": ["synthetic_bytes", "analytic_numeric", "authorized_real_data"]},
+          "local_source": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "rights": {"type": "string", "minLength": 1},
+          "profile_id": {"type": "string", "minLength": 1},
+          "source_sections": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "expected": {"type": "object", "minProperties": 1},
+          "expected_origin": {"type": "string", "minLength": 1},
+          "test_ids": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

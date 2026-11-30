@@ -1,0 +1,33 @@
+{
+  "algorithm_version": "display-field-sos-1",
+  "scope": "display_only_no_processing_or_automatic_retake_decision",
+  "parameters": {
+    "frequencies_hz": {
+      "lowpass": ["cutoff"], "highpass": ["cutoff"],
+      "bandpass": ["lower_cutoff", "upper_cutoff"],
+      "narrowband": ["center", "single_pass_bandwidth"], "notch": ["center"],
+      "cosine": ["f1", "f2", "f3", "f4"], "dc": []
+    },
+    "butterworth_order": {"type": "integer", "min": 1, "max": 8},
+    "notch_q": "finite > 0, Q = center / single-pass -3 dB bandwidth",
+    "design_constraints": "For every native dt, 0 < cutoff < 1/(2*dt); band edges strictly increasing; narrowband edges center +/- width/2; notch requires 0 < center/Q < Nyquist and stable poles."
+  },
+  "input": "1D decoded float64 trace samples at original dt seconds and t0, loaded full resolution only",
+  "output": "Read-only float64 with the same grid and native amplitude units. Unavailable output samples are NaN. Unknown-time slots remain empty.",
+  "mask": "Independent contiguous finite segments. Missing samples stay missing. Invalid designs, numerically failed segments and segments of length <= pad+1 are blank with explicit counts and flags.",
+  "edge_policy": "Odd extension, scipy.signal.sosfiltfilt default-length formula. Warn for pad samples at both ends of each valid segment, including gaps. Effects can extend beyond these bands.",
+  "phase": "Forward/backward interior amplitude |H|^2. Acausal and subject to ringing; inspect onsets on raw traces.",
+  "ordered_chain": {
+    "algorithm_version": "display-filter-chain-1",
+    "slots": ["first", "second"],
+    "off": "null skips the slot",
+    "compatibility": "Notch plus a passband filter, distinct Notch centers, High-pass below Low-pass, or DC centering as a last or only stage.",
+    "execution": "Two frequency stages run sequentially on each native finite trace segment. SOS stages use odd extension and Cosine uses the existing reflect-padding implementation. The ideal combined response is the product of the individual amplitude responses.",
+    "centering": "Optional post-filter finite-mean subtraction in display coordinates, before gain; trace and region spectra use their own detrending.",
+    "edge_policy": "Mark the sum of both padding lengths at the ends of each surviving finite segment as a visual caution. Missing and unfilterable intervals remain unavailable.",
+    "validation": "UI Apply requires both stage designs to be valid at every loaded known sample interval; rejected drafts preserve the active recipe. A different record can have different supported sample intervals.",
+    "provenance": "Persist exact applied slot settings in the local report, ordered spectral stages and cumulative padding per sampling group."
+  },
+  "provenance": "Report active settings, SciPy version, sampling groups, padding and availability counts. No filtered sample export.",
+  "sources": ["https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.butter.html", "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.sosfiltfilt.html", "https://docs.scipy.org/doc/scipy/reference/generated/scipy.signal.iirnotch.html"]
+}

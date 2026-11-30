@@ -1,0 +1,76 @@
+SEG-D IMAGER v1.0.0 — Windows x64 / Taşınabilir QC Viewer
+
+1. ZIP'in tamamını yerel bir klasöre çıkartın.
+2. SEG-D-Imager.exe dosyasına çift tıklayın. Python kurulumu veya internet gerekmez.
+3. EXE ve _internal klasörünü birlikte tutun; tek başına EXE'yi taşımayın.
+4. Dosya > Dosya ekle / Klasör ekle veya sürükle-bırak ile SEG-D açın.
+   Uzantısız kayıtları Dosya ekle > Tüm dosyalar seçeneğiyle açabilirsiniz.
+5. Dosya > Sentetik örnek ile programın kendi deneme verisini açabilirsiniz.
+
+GÖRÜNTÜLEME
+İlk başarılı yüklemede tam ekran açılır. F11 veya Esc ile çıkılır.
+X: Station (varsa başlıktan). Y: Time. Kayıt 8.192 iz, 128 MiB örnek verisi
+ve iz başına 65.536 örnek sınırına sığarsa bütün izler otomatik açılır.
+Daha büyük kayıtlar ardışık geniş sayfalarla gösterilir.
+F6 / Atış listesi: kayıt seçimi. Alt+P ve Alt+N: önceki ve sonraki atış.
+Tekerlek: zoom; Ctrl+tekerlek: iz yönü; Shift+tekerlek: zaman yönü.
+Görünüm: Wiggle, Wiggle Fill ve Density; zoom, sıfırla ve iz/süre ayarları.
+FFID yanındaki Genlik kontrolü çizimi 0,01×–100× ölçekler. Sürgüyü veya sayı
+alanını kullanın. 1× düğmesi çarpanı başlangıç değerine getirir.
+Araçlar ayrı taşınabilir pencerede açılır; ana atış alanı daralmaz.
+
+İZ BAŞLIKLARI VE SENSÖR QC
+Sensör QC > Sensör QC paneli… ile kayıt tablosunu açın. Bir iz seçerek
+Demux ve THE başlıklarını, varsa cihaz testi, ölçüm ve kayıtlı sınırları görün.
+Tanınan Sercel blokları analog Tilt (%), dijital Tilt (°), Resistance (Ω)
+ve Leakage izolasyon direnci (MΩ) ölçümlerini başlıktan doldurur.
+Noise RMS ve kaçak akım (µA) için kayıtla eşlenmiş test CSV kullanın.
+CSV şablonu kayıt UID'si, iz sırası ve alıcı/kanal kimlikleriyle oluşturulur.
+Test CSV aç, limit hesabı için CSV'yi kullanır. Kaynak değişince limitler temizlenir.
+Alt ve/veya üst sınır girin. Geçti, Limit dışı ve Bilinmiyor sayıları güncellenir.
+Test sonucu ve operatörün limit sonucu ayrı sütunlarda gösterilir.
+Atış QC ve Günlük QC raporlarında alıcı haritası, ölçüm ve ortak hata sayımları
+ile PDF kaydı bulunur. Harita ölçütü listesinden göstermek istediğiniz hatayı seçin.
+Grafikte bir izin üzerine gelince istasyon, tilt işareti, leakage, noise ve
+resistance bilgileri açılır. İmleç grafikten çıkınca kart kapanır. Raporunuz
+mV leakage veya dB noise veriyorsa CSV'deki leakage_mv ve noise_db sütunlarını
+kullanın. Noise dB için noise_db_reference alanına referansı yazın.
+
+FILTER / GAIN / İNCELEME
+Filter > Filtre ayarları: iki uyumlu filtreyi sırayla seçin, parametreleri
+düzenleyip uygulayın. Çokgenle bastırma yapan F–K Filter geliştirme aşamasındadır.
+Gain > Gain / AGC ayarları: bir yöntem seçin, parametreleri ayarlayıp
+Görünüme uygula'yı kullanın. i Bilgi yöntem ve parametreleri açıklar.
+İnceleme > Ham / işlenmiş karşılaştır: solda ham atış, sağda etkin Filter
+ve Gain görünür. Uygulanan ayarlar sağ tarafı günceller. Zaman, iz sırası
+ve zoom eşleşir. AGC ve değişken Gain ayrı şekil ölçeğinde gösterilir.
+İnceleme > Spektrum ve alan ayarları: bölge seçimi ve ham/filtreli güç spektrumu.
+Manuel alan seç ile atışta sol tuşla bir kutu çizin. İçinden sürükleyerek
+taşıyın, kenarından boyutlandırın. Shift + sürükle yeni kutu çizer.
+Ctrl + sürükle seçili kutuyu taşır. Esc alanı temizler.
+
+GÖRÜNTÜ KAYDI
+Raporlar > Atış görüntüsü: aktif görünümü PNG olarak kaydeder. Uygulanmış işlem ve
+parametreler sağ altta, veri alanının dışındaki notta otomatik yer alır.
+PNG ayrıca kaynak SHA-256 ve işlem geçmişi içerir.
+Raporlar > Teknik tanı: kayıt yapısı ve etkin işlem ayarlarını JSON olarak kaydeder.
+
+KAPSAM VE SINIRLAR
+SEG-D Imager salt okunur bir QC görüntüleyicisidir. Stack ve geometri hazırlık paneli
+kaldırılmıştır. Ham dosya değiştirme, bad-shot silme, NMO ve stack üretimi yoktur.
+SEG-D 3.0 ve 3.1 revizyonu ile demux örnek kodu dosya başlığından seçilir.
+Normal kayıt modu ve standart ek başlıklar desteklenir. Kapsam ve istisnalar
+FORMAT_SUPPORT.json dosyasındadır. Rev 2.0/2.1 mevcut dar 8058 profilini kullanır.
+Aa Rev1 verisinde Veri Yükleme > Okuyucu profili > Otomatik + Aa Rev 1.0 izni kullanılır.
+Genlikler kalibre edilmemiştir; fiziksel birim veya AVO güvencesi verilmez.
+Yalnız sentetik demo dahildir; kullanıcıya ait gerçek saha verisi pakette yoktur.
+
+SİSTEM VE HATA KAYDI
+Hedef: Windows 10/11 x64. Linux, macOS, 32 bit Windows ve ARM64 desteklenmez.
+Yerel doğrulama Windows 10 x64 üzerinde yapılmıştır; ikinci fiziksel bilgisayar
+kabulü ayrıca yapılmalıdır. Veri boyutuna göre RAM ve işlem süresi değişir.
+Başlangıç için 8 GB RAM ve 1 GB boş disk alanı önerilir; bir performans garantisi değildir.
+Uygulama açılmıyorsa ZIP'i tamamen çıkardığınızı kontrol edin.
+Yerel hata kaydı: %LOCALAPPDATA%\SEG-D Imager\logs\application.log
+Taşınabilir ZIP yerel bir klasörden standart Windows hesabıyla açılır.
+Üçüncü taraf bileşenler ve lisansları: THIRD_PARTY_NOTICES.md ve LICENSES klasörü.

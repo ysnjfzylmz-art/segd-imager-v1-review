@@ -1,0 +1,34 @@
+{
+  "algorithm_version": "fk-polygon-residual-2",
+  "purpose": "Interactive single-receiver-line 2-D FFT polygon rejection",
+  "parameters": {
+    "region": "Half-open time and loaded trace bounds, at least 8 traces and 32 common samples",
+    "physical_axis": "Validated SEG-D receiver coordinates; otherwise ordinal cyc/trace",
+    "attenuation_db": [0, 80],
+    "transition_fft_bins": [0, 20],
+    "polygon_vertices": [3, 64]
+  },
+  "input": "Full-resolution immutable decoded samples, one scan type/channel set/channel type/receiver line, common known time origin and dt",
+  "geometry": {
+    "algorithm_version": "fk-receiver-grid-1",
+    "source": "SEG-D Rev 3.0/3.1 0x55 CRS and trace-associated 0x50–0x52 Position Blocks",
+    "enabled_crs": "Explicit projected or compound map CRS with Easting/Northing axes in metres",
+    "position": "Valid and good-quality coordinates, one common position type. Planned/preplot is reported explicitly.",
+    "regularity": "Least-squares horizontal vector per ordinal in the existing trace order. Maximum 2-D coordinate residual <= max(0.001 m, 0.01*dx). This is a numerical acceptance tolerance, not a field positioning accuracy claim.",
+    "phase_bound": "When the 1% relative tolerance dominates, coordinate error is bounded by 1.8 degrees at spatial Nyquist. The reported phase bound also accounts for the 1 mm absolute floor.",
+    "scope": "Validation repeated for each record UID and selected trace region; no carried manual spacing confirmation",
+    "gaps": "Station jumps, mixed lines, time mismatch, missing coordinates and invalid grids cannot silently become a metric axis",
+    "unsupported_crs": "Implicit EPSG-only, geographical, axis-reordered and non-metre definitions remain unavailable",
+    "resampling": false,
+    "coordinate_transform": false
+  },
+  "mask_behavior": "Reject masked/nonfinite/silent whole traces in the ROI; propose contiguous compatible live regions without bridging gaps",
+  "edge_policy": "Tukey 10% analysis and residual blend; zero padding >=2x and inverse transform on original grid",
+  "provenance": "Record UID, original record trace index/header byte offset, acquisition group, original sample bounds, geometry CRS signature/type/direction/tolerance, polygon/attenuation/transition and source hash",
+  "sources": [
+    "https://seg.org/wp-content/uploads/2025/11/seg_d_rev3_0-sep2014.pdf",
+    "https://seg.org/wp-content/uploads/2025/11/seg_d_rev3_1-oct2015.pdf",
+    "https://wiki.seg.org/wiki/Frequency-wavenumber_filtering"
+  ],
+  "tests": ["tests.test_fk_filter.FKFilterTests", "tests.test_fk_geometry.GeometryTests", "tests.test_fk_geometry.GeometryUITests"]
+}
