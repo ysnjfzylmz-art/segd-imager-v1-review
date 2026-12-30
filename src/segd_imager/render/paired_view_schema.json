@@ -1,0 +1,24 @@
+{
+  "algorithm_version": "paired-shot-view-3",
+  "scope": "display_only",
+  "input": "One bounded immutable float64 Preview shared by both panels; explicit t0/dt. No second file decode, trace resorting or geometry invention.",
+  "parameters": {
+    "enabled": {"type": "boolean", "default": false},
+    "purpose": {"enum": ["raw_processed", "filter_only"], "default": "raw_processed"},
+    "single_trace_pitch": {"unit": "logical_pixels_per_loaded_trace_before_zoom", "enum": [8, 12, 18, null], "default": null, "null_meaning": "fill_available_width", "layout_basis": "loaded_preview_page_not_zoom_window", "limits": "minimum panel width 320; constrained to available width"},
+    "amplitude_mode": {"enum": ["shared", "independent"], "default": "shared"},
+    "reference_owner": "native active-branch P98 in single view, raw global P98 in shared mode, each tab's own reference in independent mode",
+    "gain": {"unit": "dimensionless", "minimum": 0.1, "maximum": 20},
+    "clip": {"unit": "effective_P98_multiple", "default": 1.5, "minimum": 0.1, "maximum": 10},
+    "layout": {"enum": ["single", "tabs"], "default": "single"},
+    "active_tab": {"enum": [null, "processed", "raw"], "default": null, "on_enable": "processed"}
+  },
+  "branches": {"raw_processed": "Raw shows original decoded samples with DC and spectral filters off, Gain Off at 1x and raw page P98. Processed shows the applied display recipe.", "filter_only": "Raw shares DC, Fixed Gain and Clip while bypassing spectral filters. Processed shows the applied filter."},
+  "reference_contract": "Shared mode uses a positive measured raw P98 or, for filter_only, a valid retained raw reference. The rendering fallback 1 cannot establish a shared reference. In raw_processed, varying Gain or Legacy Per-Trace P98 switches to the labelled independent shape scale. A rejected Gain candidate preserves the prior scale. Display Amplitude and Clip apply equally to both views.",
+  "synchronization": "Both tabs share the decoded Preview, native time and ordinal trace windows, selected trace, pinned sample and ROI. Switch via Tab or click.",
+  "edge_policy": "Cosine uses reflect-padding edge annotations. Field SOS applies independently to finite segments on each trace and marks unavailable parts. Raw remains accessible. Preview limits are not expanded.",
+  "mask": "Display-only. No automatic exclusion, mute, replacement, or extra interpolation across missing samples.",
+  "output": "One full-width canvas in comparison mode. Display only.",
+  "provenance": "JSON records layout, active_tab, canvas_width, algorithm_version, purpose, scale, record UID, viewport and both branches. PNG records the visible tab and its recipe only.",
+  "acceptance": ["shared Preview identity and raw hash preservation", "bidirectional viewport and selection", "common P98 when applicable", "explicit independent scales", "zero/NaN reference gate", "unsupported band preserves raw", "shot/page context", "tab switch preserves time and avoids repeated DSP"]
+}

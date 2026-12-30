@@ -1,0 +1,487 @@
+{
+  "status": "analytic_design_expectations_not_gain_engine_test_results",
+  "tolerance": {
+    "relative": 1e-12,
+    "absolute": 1e-14
+  },
+  "vectors": [
+    {
+      "id": "fixed_identity",
+      "kind": "fixed",
+      "input": [
+        -3,
+        0,
+        4
+      ],
+      "factor": 1,
+      "expected": [
+        -3,
+        0,
+        4
+      ]
+    },
+    {
+      "id": "fixed_double",
+      "kind": "fixed",
+      "input": [
+        -3,
+        0,
+        4
+      ],
+      "factor": 2,
+      "expected": [
+        -6,
+        0,
+        8
+      ]
+    },
+    {
+      "id": "db_20",
+      "kind": "db",
+      "db": 20,
+      "expected_factor": 10
+    },
+    {
+      "id": "db_minus20",
+      "kind": "db",
+      "db": -20,
+      "expected_factor": 0.1
+    },
+    {
+      "id": "db_double",
+      "kind": "db",
+      "db": 6.020599913279624,
+      "expected_factor": 2
+    },
+    {
+      "id": "statistics_basic",
+      "kind": "statistics",
+      "input": [
+        -4,
+        -2,
+        0,
+        1,
+        3
+      ],
+      "valid": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "quantile_percent": 95,
+      "expected": {
+        "rms": 2.449489742783178,
+        "mean_abs": 2,
+        "peak": 4,
+        "quantile": 3.8
+      },
+      "minimum_valid_samples": 1,
+      "minimum_valid_fraction": 0.5
+    },
+    {
+      "id": "rms_not_std",
+      "kind": "statistics",
+      "input": [
+        3,
+        4
+      ],
+      "valid": [
+        true,
+        true
+      ],
+      "quantile_percent": 100,
+      "expected": {
+        "rms": 3.5355339059327378,
+        "mean_abs": 3.5,
+        "peak": 4,
+        "quantile": 4
+      },
+      "minimum_valid_samples": 1,
+      "minimum_valid_fraction": 0.5
+    },
+    {
+      "id": "valid_zero_counts",
+      "kind": "statistics",
+      "input": [
+        0,
+        2
+      ],
+      "valid": [
+        true,
+        true
+      ],
+      "quantile_percent": 100,
+      "expected": {
+        "rms": 1.4142135623730951,
+        "mean_abs": 1,
+        "peak": 2,
+        "quantile": 2
+      },
+      "minimum_valid_samples": 1,
+      "minimum_valid_fraction": 0.5
+    },
+    {
+      "id": "masked_spike",
+      "kind": "statistics",
+      "input": [
+        2,
+        2,
+        9999
+      ],
+      "valid": [
+        true,
+        true,
+        false
+      ],
+      "quantile_percent": 98,
+      "expected": {
+        "rms": 2,
+        "mean_abs": 2,
+        "peak": 2,
+        "quantile": 2
+      },
+      "minimum_valid_samples": 1,
+      "minimum_valid_fraction": 0.5
+    },
+    {
+      "id": "stable_rms",
+      "kind": "statistics",
+      "input": [
+        1e+300,
+        -1e+300
+      ],
+      "valid": [
+        true,
+        true
+      ],
+      "quantile_percent": 98,
+      "expected": {
+        "rms": 1e+300,
+        "mean_abs": 1e+300,
+        "peak": 1e+300,
+        "quantile": 1e+300
+      },
+      "minimum_valid_samples": 1,
+      "minimum_valid_fraction": 0.5
+    },
+    {
+      "id": "all_zero",
+      "kind": "statistics_status",
+      "input": [
+        0,
+        0
+      ],
+      "valid": [
+        true,
+        true
+      ],
+      "reference": 1,
+      "relative_floor": 1e-06,
+      "expected_status": "unscalable",
+      "minimum_valid_samples": 1,
+      "minimum_valid_fraction": 0.8
+    },
+    {
+      "id": "no_valid",
+      "kind": "statistics_status",
+      "input": [
+        1,
+        2
+      ],
+      "valid": [
+        false,
+        false
+      ],
+      "reference": 1,
+      "relative_floor": 1e-06,
+      "expected_status": "insufficient_valid",
+      "minimum_valid_samples": 1,
+      "minimum_valid_fraction": 0.8
+    },
+    {
+      "id": "power_floor",
+      "kind": "power",
+      "t": [
+        0,
+        0.01,
+        0.5,
+        1,
+        2
+      ],
+      "anchor": 0,
+      "floor": 0.01,
+      "reference": 1,
+      "exponent": 2,
+      "expected_unbounded": [
+        0.0001,
+        0.0001,
+        0.25,
+        1,
+        4
+      ],
+      "expected_bounded": [
+        0.001,
+        0.001,
+        0.25,
+        1,
+        4
+      ]
+    },
+    {
+      "id": "power_negative_time",
+      "kind": "power",
+      "t": [
+        -1,
+        0,
+        1
+      ],
+      "anchor": 0,
+      "floor": 0.01,
+      "reference": 1,
+      "exponent": -0.5,
+      "expected_unbounded": [
+        10,
+        10,
+        1
+      ],
+      "expected_bounded": [
+        10,
+        10,
+        1
+      ]
+    },
+    {
+      "id": "power_unity",
+      "kind": "power",
+      "t": [
+        -1,
+        0,
+        1,
+        5
+      ],
+      "anchor": 0,
+      "floor": 0.01,
+      "reference": 1,
+      "exponent": 0,
+      "expected_unbounded": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "expected_bounded": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "exp_anchor",
+      "kind": "exponential",
+      "t": [
+        -0.5,
+        0.5,
+        1.5,
+        2.5
+      ],
+      "anchor": 0.5,
+      "rate_db_per_s": 20,
+      "expected": [
+        0.1,
+        1,
+        10,
+        100
+      ]
+    },
+    {
+      "id": "exp_unity",
+      "kind": "exponential",
+      "t": [
+        -1,
+        0,
+        1
+      ],
+      "anchor": 0,
+      "rate_db_per_s": 0,
+      "expected": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "db_linear_hold",
+      "kind": "knots",
+      "times": [
+        -1,
+        0,
+        1,
+        2,
+        3
+      ],
+      "knots": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          20
+        ]
+      ],
+      "expected_db": [
+        0,
+        0,
+        10,
+        20,
+        20
+      ],
+      "expected_factor": [
+        1,
+        1,
+        3.1622776601683795,
+        10,
+        10
+      ]
+    },
+    {
+      "id": "combined_limit",
+      "kind": "combined",
+      "factors": [
+        20,
+        10,
+        100
+      ],
+      "expected_gain": 1000,
+      "expected_limited": true
+    },
+    {
+      "id": "native_grid",
+      "kind": "native_time",
+      "t0": 0.25,
+      "dt": 0.002,
+      "indices": [
+        0,
+        1,
+        10
+      ],
+      "expected_times": [
+        0.25,
+        0.252,
+        0.27
+      ]
+    },
+    {
+      "id": "per_stage_before_product_limit",
+      "kind": "staged_limits",
+      "fixed": 1,
+      "balance": 10000,
+      "time_curve": 0.01,
+      "expected_nominal_product": 100,
+      "expected_effective_product": 10
+    },
+    {
+      "id": "minimum_sample_count",
+      "kind": "statistics_status",
+      "input": [
+        1,
+        1
+      ],
+      "valid": [
+        true,
+        true
+      ],
+      "reference": 1,
+      "relative_floor": 1e-06,
+      "minimum_valid_samples": 32,
+      "minimum_valid_fraction": 0.8,
+      "expected_status": "insufficient_valid"
+    },
+    {
+      "id": "minimum_valid_fraction",
+      "kind": "statistics_status",
+      "input": [
+        2,
+        2,
+        9999
+      ],
+      "valid": [
+        true,
+        true,
+        false
+      ],
+      "reference": 1,
+      "relative_floor": 1e-06,
+      "minimum_valid_samples": 1,
+      "minimum_valid_fraction": 0.8,
+      "expected_status": "insufficient_valid"
+    },
+    {
+      "id": "near_zero_statistic",
+      "kind": "statistics_status",
+      "input": [
+        1e-08,
+        1e-08
+      ],
+      "valid": [
+        true,
+        true
+      ],
+      "reference": 1,
+      "relative_floor": 1e-06,
+      "minimum_valid_samples": 1,
+      "minimum_valid_fraction": 0.8,
+      "expected_status": "unscalable"
+    },
+    {
+      "id": "gate_outside_loaded",
+      "kind": "statistics_status",
+      "input": [
+        1,
+        2
+      ],
+      "valid": [
+        true,
+        true
+      ],
+      "reference": 1,
+      "relative_floor": 1e-06,
+      "minimum_valid_samples": 1,
+      "minimum_valid_fraction": 0.8,
+      "requested_gate_inside_loaded": false,
+      "expected_status": "insufficient_loaded_coverage"
+    }
+  ],
+  "planned_runtime_scenarios": [
+    "GAIN-01",
+    "GAIN-02",
+    "GAIN-03",
+    "GAIN-04",
+    "GAIN-05",
+    "GAIN-06",
+    "GAIN-07",
+    "GAIN-08",
+    "GAIN-09",
+    "GAIN-10",
+    "GAIN-11",
+    "GAIN-12",
+    "GAIN-13",
+    "GAIN-14",
+    "GAIN-15",
+    "GAIN-16"
+  ],
+  "semantic_rejections_planned": [
+    "NaN/Inf or bool parameter",
+    "nonpositive reference or dt",
+    "invalid gate",
+    "time_reference<floor",
+    "duplicate/unsorted knot",
+    "missing record time coordinate compatibility",
+    "mixed incompatible units/components/scale",
+    "overflow during gain arithmetic or sample multiplication",
+    "resource budget exceeded"
+  ]
+}

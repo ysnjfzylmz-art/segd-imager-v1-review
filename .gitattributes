@@ -1,0 +1,5 @@
+*.segd binary
+*.sgd binary
+*.py whitespace=cr-at-eol
+*.json whitespace=cr-at-eol
+*.md whitespace=cr-at-eol

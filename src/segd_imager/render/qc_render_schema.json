@@ -1,0 +1,42 @@
+{
+  "algorithm_version": "trace-extrema-path-1",
+  "scope": "display_only_no_processing_or_stack_input",
+  "parameters": {
+    "mode": {"enum": ["wtva", "wiggle", "density"]},
+    "time_window": {"unit": "seconds", "constraints": "two finite increasing bounds; minimum smallest dt"},
+    "trace_start": {"unit": "eligible ordinal index", "type": "integer", "minimum": 0},
+    "gain": {"unit": "dimensionless", "minimum": 0.1, "maximum": 20},
+    "amplitude_scope": {"enum": ["record_page", "per_trace", "locked_reference", "awaiting_reference"]},
+    "display_clip": {"default": 1.5, "minimum": 0.1, "maximum": 10, "unit": "multiple_of_effective_P98_reference", "constraints": "finite, positive; display only"},
+    "trace_excursion_at_reference": {"wtva": 0.85, "wiggle": 0.65},
+    "qc_start_window_seconds": 0.5
+  },
+  "input": "immutable decoded float64 amplitudes, explicit t0/dt seconds; physical unit/component calibration may be unknown",
+  "output": "read-only original sample indices and amplitudes per finite segment; Qt polylines and positive-right polygon fill",
+  "frame_reuse": "shot-overview-frame-1: immutable recipe snapshot renders one private QImage on a worker for a fitted single-panel shot; no QWidget access from worker; complete recipe/font/size/DPR/reference key required; source fingerprint rechecked; separate bounded LRU raster/path/density/native caches; cursor/ROI/selection overlaid on GUI",
+  "mask": "NaN/Inf split paths before LOD; no fill across gaps; selected/hidden traces are not excluded from processing",
+  "edge_policy": "include visible floor/ceil samples and one neighbor each side, clip at plot boundary; single finite sample is drawn as a point",
+  "lod": "when a finite segment exceeds four times plot height, retain first/last/min/max per pixel row in original temporal order; extrema are retained but subpixel phase is not resolved",
+  "reference": "P98 over displayed page after selected display band/DC; optional lock across shots/pages with same profile/revision/codec/parent folder, channel types/dt and display transform signature; zero/nonfinite P98 cannot create a reference; first valid page can capture it; no physical calibration claim",
+  "comparison_reference": "Optional external positive finite global denominator with separate copied JSON provenance. native_scale/native_reference_scale retain the panel's own P98 or locked reference; native_scale_usable distinguishes a valid positive finite P98 or retained valid locked reference from the display-only fallback 1. An override does not change native_scale_usable. effective_display_scale uses the override. Internal reference_scale/UID/page/scope are not replaced. Setting/clearing the override does not run band/FFT or change samples, centering, timing or viewport. Per-trace normalization and a global override are mutually exclusive.",
+  "clip_policy": "WT/VA and wiggle keep the previous default excursion clip of +/-1.5 effective reference units. Density renderer signed-density-extrema-4 renders at physical device resolution. Paired signed minimum/maximum in temporal order at overview and finite-neighbor interpolation at high zoom use a zero-centered palette and the same display clip. Tile overlap is limited to one contiguous receiver line. Gain and clip never alter raw/display buffers or imply ADC saturation.",
+  "resolution": "four_pixels_per_cycle_hz=plot_height/(4*time_span) is an engineering reading guide, not a proven phase or anti-alias guarantee; density keeps bipolar extrema per paired physical rows; sub-bin phase/timing requires zoom",
+  "axes": {
+    "horizontal": "One equal-width cell per trace in file order. Label with Rev 3.0 THE1 receiver station where available, otherwise identify the trace-order axis. Station gaps do not create synthetic traces.",
+    "vertical": "Time in milliseconds from each trace's indexed t0 and sample interval."
+  },
+  "all_traces_overview": {
+    "max_traces": 16384,
+    "max_samples_per_trace": 65536,
+    "max_float64_bytes": 134217728,
+    "policy": "Fit the entire seismic-preferred trace group and time span on record selection when all native samples fit. Above 96 traces, default to one signed-density column per trace; the user may select WT/VA or wiggle at the same trace and time bounds. Fall back to detail pages if the overview budget is exceeded."
+  },
+  "paging": "contiguous eligible traces in acquisition order within the optional receiver-line scope; automatic fallback uses at most 16384 traces and 128 MiB float64; manual detail uses 96 traces and 32 MiB; next start is actual first+loaded count; desktop loads first 65536 samples per trace and marks truncation",
+  "provenance": "record UID/fingerprint, internal reference UID/value/context, native_reference_scale, effective_display_scale, optional comparison_reference {value, provenance}, gain, display_amplitude_factor, clip in effective reference multiples, DC/band, mode, renderer version, viewport/time/trace page and missing/truncation flags",
+  "sources": ["https://raw.githubusercontent.com/JohnWStockwellJr/SeisUnix/master/src/xplot/main/xwigb.c", "https://ahay.org/RSF/sfwiggle.html"],
+  "tests": ["WT/VA positive-right pixel fill and unfilled negative", "finite gap and single point", "ordered extrema and signed spike", "A to 0.1A fixed reference", "invalid reference gate and context reset", "global comparison override/clear without DSP recomputation", "gain/clip/polarity/timing/raw invariance", "shared clip units in all three render modes", "all contiguous trace pages", "native operator-review trial"],
+  "execution_reuse": {"native_and_gain_bytes": 134217728, "frame_bytes": 50331648, "path_bytes": 50331648, "density_column_bytes": 25165824, "prefetch_source_bytes_per_neighbor": 33554432, "policy": "one low-priority job, direction then reverse neighbor; at most one attempt per selection/recipe cycle; cancel stale promotion; weak preview ownership; borrowed source buffers not counted twice"},
+  "shared_area_selection": {"algorithm_version": "shot-shared-area-2", "input": "loaded preview UID and native time/trace coordinates; immutable samples", "parameters": {"region": "left-edge time seconds, zero-based trace ordinals, half-open bounds, optional right-edge time shift for Spectrum", "preferred_receiver_lines": "null for all; tuple of header line numbers as session display preference"}, "output": "a shared rectangle for Spectrum/FK/Linear Noise or a tilted gate for Spectrum; report actual and missing receiver lines", "mask": "inspection only; no exclusion/mute/raw writes", "edge_policy": "existing Waveform bounded-region policy; cancel draft and clear old ROI on preview change; missing lines never filled by other lines", "line_identity": "header number within current source; no physical geometry join across projects", "tests": "tests.test_shared_area_ui.SharedAreaUITests"},
+  "raw_reference_view": {"algorithm_version": "raw-reference-view-1", "raw_reference": "temporary Filter/DC Off, Gain Off 1x, global Record/Page P98; restore previous recipe if compatible; no sample/geometry/camera checkpoint", "band_off_dc_on": "disable spectral stages, enable DC Mean, retain selected Gain and camera; in raw mode restore previous recipe first", "state_policy": "successful new filter/gain/reference commits new flow; invalid candidate preserves raw; failed restoration rolls back complete raw recipe", "provenance": "raw_reference_active in JSON/PNG, actual applied operations and source UID retained", "tests": "tests.test_command_actions_ui.CommandActionsUITests"},
+  "display_amplitude": {"algorithm_version": "display-amplitude-scale-1", "parameters": {"factor": "dimensionless; 0.01 to 100 inclusive, default 1; logarithmic slider with 16 steps per doubling and exact endpoints; editable numeric factor up to four decimals"}, "input": "unclipped plot coordinates after the applied Filter, Gain and reference", "output": "clip(factor * ratio, -clip, +clip) with the existing Clip; density divides that coordinate by Clip for color lookup", "scope": "same factor across the two shot panels; retained in session across FFIDs and Raw Reference", "mask_and_edges": "keep original sign, time grid, gap mask and window; density signed extrema can be cached before applying the positive factor", "provenance": "display_amplitude_factor in JSON display state and each exported PNG panel; excluded from PSD and processing input", "tests": ["tests.test_render_speed", "tests.test_render_speed_ui"]}
+}

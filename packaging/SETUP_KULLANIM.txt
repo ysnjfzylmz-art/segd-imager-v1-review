@@ -1,0 +1,24 @@
+SEG-D IMAGER v1.0.0 — Windows x64 kurulumu
+
+KURULUM
+1. SEG-D-Imager-Setup-v1.0.0-win64.exe dosyasını açın.
+2. Kurulum klasörünü onaylayıp Kur'a basın. Varsayılan konum
+   %LOCALAPPDATA%\Programs\SEG-D Imager ve kapsam mevcut Windows hesabıdır.
+3. Başlat menüsünden SEG-D Imager'ı açın. Masaüstü kısayolu isteğe bağlıdır.
+
+İLK KULLANIM
+Dosya > Sentetik örnek ile uygulamayı deneyin. Kendi kayıtlarınızı Dosya >
+Dosya ekle… veya Klasör ekle… ile açın. F6 atış listesini, Alt+P ve Alt+N
+önceki ve sonraki atışı açar. Sensör QC menüsünden Atış QC ve Günlük QC
+raporlarına, oradan PDF kaydına ve alıcı haritalarına ulaşabilirsiniz.
+
+GÜNCELLEME VE KALDIRMA
+Güncellerken programı kapatın. Yeni sürümün Setup dosyasını aynı Windows
+hesabında çalıştırın ve önceki kurulum klasörünü kullanın. SEG-D kayıtlarını
+ve kaydedilen raporları kendi çalışma klasörünüzde saklayın.
+Kaldırmak için Windows Ayarları > Uygulamalar > SEG-D Imager > Kaldır'ı kullanın.
+
+Windows 10/11 x64 içindir. Python ve çalışma zamanı kitaplıkları dahildir.
+Paket sentetik örnek içerir. Saha verilerinizi ayrı dosyalardan açın.
+Desteklenen dosya profilleri kurulum klasöründeki FORMAT_SUPPORT.json'dadır.
+Windows hata günlüğü %LOCALAPPDATA%\SEG-D Imager\logs\application.log konumundadır.
